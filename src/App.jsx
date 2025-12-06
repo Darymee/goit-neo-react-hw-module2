@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
-import Description from "./components/Description/Description.jsx";
-import Options from "./components/Options/Options.jsx";
-import Feedback from "./components/Feedback/Feedback.jsx";
-import Notification from "./components/Notification/Notification.jsx";
+import { useEffect, useMemo, useState } from 'react';
+import Description from './components/Description/Description.jsx';
+import Options from './components/Options/Options.jsx';
+import Feedback from './components/Feedback/Feedback.jsx';
+import Notification from './components/Notification/Notification.jsx';
+import styles from './App.module.css';
 
-const LS_KEY = "sip-happens-feedback";
+const LS_KEY = 'sip-happens-feedback';
 
 const INITIAL_FEEDBACK = Object.freeze({
   good: 0,
@@ -13,7 +14,7 @@ const INITIAL_FEEDBACK = Object.freeze({
 });
 
 function normalizeStoredFeedback(value) {
-  if (!value || typeof value !== "object") return null;
+  if (!value || typeof value !== 'object') return null;
 
   const good = Number(value.good);
   const neutral = Number(value.neutral);
@@ -36,7 +37,7 @@ function normalizeStoredFeedback(value) {
   };
 }
 
-export default function App() {
+function App() {
   const [feedback, setFeedback] = useState(() => {
     try {
       const raw = localStorage.getItem(LS_KEY);
@@ -54,15 +55,18 @@ export default function App() {
 
   const { good, neutral, bad } = feedback;
 
-  const totalFeedback = useMemo(() => good + neutral + bad, [good, neutral, bad]);
+  const totalFeedback = useMemo(
+    () => good + neutral + bad,
+    [good, neutral, bad]
+  );
 
   const positiveFeedback = useMemo(() => {
     if (totalFeedback === 0) return 0;
     return Math.round((good / totalFeedback) * 100);
   }, [good, totalFeedback]);
 
-  const updateFeedback = (feedbackType) => {
-    setFeedback((prev) => ({
+  const updateFeedback = feedbackType => {
+    setFeedback(prev => ({
       ...prev,
       [feedbackType]: prev[feedbackType] + 1,
     }));
@@ -73,38 +77,37 @@ export default function App() {
   };
 
   return (
-    <div className="page">
-      <div className="container">
-        <Description
-          title="Sip Happens Café"
-          text="Please leave your feedback about our service by selecting one of the options below."
+    <div className={styles.page}>
+      <Description
+        title="Sip Happens Café"
+        text="Please leave your feedback about our service by selecting one of the options below."
+      />
+
+      <section className="card">
+        <Options
+          options={Object.keys(INITIAL_FEEDBACK)}
+          onLeaveFeedback={updateFeedback}
+          totalFeedback={totalFeedback}
+          onReset={resetFeedback}
         />
+      </section>
 
-        <section className="card">
-          <h2 className="h2">Feedback</h2>
-          <Options
-            options={Object.keys(INITIAL_FEEDBACK)}
-            onLeaveFeedback={updateFeedback}
-            totalFeedback={totalFeedback}
-            onReset={resetFeedback}
+      <section className="card">
+        <h2 className={styles.sectionTitle}>Feedback</h2>
+        {totalFeedback > 0 ? (
+          <Feedback
+            good={good}
+            neutral={neutral}
+            bad={bad}
+            total={totalFeedback}
+            positive={positiveFeedback}
           />
-        </section>
-
-        <section className="card">
-          <h2 className="h2">Statistics</h2>
-          {totalFeedback > 0 ? (
-            <Feedback
-              good={good}
-              neutral={neutral}
-              bad={bad}
-              total={totalFeedback}
-              positive={positiveFeedback}
-            />
-          ) : (
-            <Notification message="No feedback yet" />
-          )}
-        </section>
-      </div>
+        ) : (
+          <Notification message="No feedback yet" />
+        )}
+      </section>
     </div>
   );
 }
+
+export default App;

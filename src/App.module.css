@@ -1,0 +1,20 @@
+.page {
+  max-width: 700px;
+  min-height: 354.5px;
+
+  margin: 120px auto;
+
+  padding: 20px;
+
+  background-color: rgba(0, 0, 0, 0.5);
+  box-shadow: 10px 10px 108px 32px rgba(71, 71, 71, 0.79);
+}
+
+.sectionTitle {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 800;
+  font-size: 25px;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.5px rgb(0, 0, 0);
+}

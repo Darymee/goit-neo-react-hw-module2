@@ -1,0 +1,25 @@
+.feedback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.feedbackItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-weight: 600;
+  -webkit-text-stroke: 0.5px #000000;
+}
+
+.text {
+  margin-bottom: 10px;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: 30px;
+}

@@ -1,25 +1,27 @@
-import PropTypes from "prop-types";
+import PropTypes from 'prop-types';
+import styles from './Options.module.css';
 
- function Options({ options, onLeaveFeedback, totalFeedback, onReset }) {
+function Options({ options, onLeaveFeedback, totalFeedback, onReset }) {
   return (
-    <div className="btnRow">
-      {options.map((opt) => (
-        <button
-          key={opt}
-          type="button"
-          className={`btn ${opt}`}
-          onClick={() => onLeaveFeedback(opt)}
-        >
-          {opt}
-        </button>
+    <ul className={styles.btnList}>
+      {options.map(option => (
+        <li key={option} className={styles.btnItem}>
+          <button
+            type="button"
+            className={`${styles.btn} ${styles[option]}`}
+            onClick={() => onLeaveFeedback(option)}
+          >
+            {option}
+          </button>
+        </li>
       ))}
 
       {totalFeedback > 0 && (
-        <button type="button" className="btn reset" onClick={onReset}>
+        <button type="button" className={`${styles.btn}`} onClick={onReset}>
           reset
         </button>
       )}
-    </div>
+    </ul>
   );
 }
 
@@ -30,4 +32,4 @@ Options.propTypes = {
   onReset: PropTypes.func.isRequired,
 };
 
-export default Options
+export default Options;

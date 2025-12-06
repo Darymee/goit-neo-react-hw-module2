@@ -1,0 +1,18 @@
+.info {
+  text-align: center;
+}
+
+.infoTitle {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 800;
+
+  font-size: 40px;
+  text-transform: uppercase;
+
+  -webkit-text-stroke: 0.5px rgb(0, 0, 0);
+}
+
+.infoDescription {
+  margin-bottom: 20px;
+}
